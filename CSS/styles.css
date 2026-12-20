@@ -5,7 +5,7 @@ December 10, 2026
 */
 
 /*CSS Reset*/
-body, header, nav, main, footer, img, h1, h2, h3, ul, aside, figure, figcaption, video {
+body, header, nav, main, footer, img, h1, h2, h3, ul, aside, figure, figcaption, video, audio, section, article {
   margin: 0;
   padding: 0;
   border: 0;
@@ -13,66 +13,25 @@ body, header, nav, main, footer, img, h1, h2, h3, ul, aside, figure, figcaption,
 
 /*Style rules for body, images, and video*/
 body {
-  background-color:black;
+  background-color:#451762;
 }
 img {
   max-width: 100%;
-}
-.image-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "first-image first-text"
-    "second-text second-image";
-  gap: 0;
-  max-width: 1100px;
-  margin: 0 auto;
-  align-items: stretch;
-}
-.first-image {
-  grid-area: first-image;
-}
-.first-text {
-  grid-area: first-text;
-}
-.second-text {
-  grid-area: second-text;
-}
-.second-image {
-  grid-area: second-image;
-}
-.image-container img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  display: block;
-}
-.first-text, .second-text {
-  padding: 25px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.first-image, .first-text {
-  background-color: #4525d1;
-}
-.second-text, .second-image {
-  background-color: #d142c5;
-}
-.image-container h1, .image-container h2 {
-  margin-bottom: 10px;
-  padding: 0;
-}
-.image-container p {
-  color: #ffffff;
-  margin: 0;
-  line-height: 1.5;
 }
 video {
   height:auto;
   max-width: 100%;
 }
+audio {
+  display: block;
+  width: 250px;
+  height: 40px;
+  margin:15px auto;
+}
+.mobile {
+  display: none;
+}
+
 /*Hero Image*/
 .hero img {
   width: 100%;
@@ -82,32 +41,60 @@ video {
 }
 
 /*Style rules for mobile viewport*/
+@media screen and (max-width: 619px) {
 .mobile {
   display:block;
 }
-
-/*Style rules to show mobile class and hide tab-desk class*/
 .tab-desk {
-  display:none;
-  text-align: center;
+  display: none;
 }
-.tab-desk img {
-  width: 65%;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0px;
+}
+.about .grid figure {
+  margin: 0;
+}
+.grid img {
+  display: block;
+  width: 100%;
   height: auto;
 }
-
-/*Style rules for header area*/
-header h1 {
-  font-family: 'Emilys Candy', sans-serif;
-  color: #ffff;
+.about article {
+  background-color: transparent;
+  padding: 0;
+}
+.about article h2 {
   text-align: center;
-  font-size: 2.5em;
+}
+main p {
+  font-size: 1em;
+  line-height: 1.5em;
+}
+main ul li {
+  font-size: 1em;
+  margin-bottom: 20px;
+}
+nav li {
+  font-size: 1em;
+}
+nav li a {
+  padding: 0.5em;
+}
+.hero img {
+  height: auto;
+}
+table {
+  display: none;
+}
 }
 
+/*Style rules to show mobile class and hide tab-desk class*/
+/*Style rules for header area*/
 .mobile h1, .mobile h2 {
   padding: 2%;
   text-align: center;
-  font-size: 1.2em;
 }
 .mobile h1 {
   font-family: 'Emilys Candy', sans-serif;
@@ -118,7 +105,7 @@ header h1 {
 
 /*Style rules for navigation area*/
 nav {
-  background-color:#4525d1;
+  background-color:#000000;
 }
 nav ul {
   list-style-type: none;
@@ -128,44 +115,101 @@ nav li {
   display: inline-block;
   font-size: 1.5em;
   font-family:'Emilys Candy', Arial, sans-serif;
-  font-weight: bold;
   border-top: 0.5px solid #000000;
 }
-nav li a{
-  display:block;
+nav li a {
+  display: block;
   color:#ffffff;
   padding: 0.5em 2em;
   text-decoration: none;
+}
+/*Link Colors*/
+a:link {
+  color:#5481e2;
+}
+a:visited {
+  color:#e78aea;
+}
+a:hover {
+  color:#ffffff;
+}
+a:active {
+  color: #5481e2;
 }
 
 /*Style rules for main content*/
 main {
   padding: 2%;
-  font-size: 1em;
-  font-family: 'Emilys Candy', Arial, sans-serif;
-  text-align: center;
+  font-family: 'Times New Roman', Arial, sans-serif;
+  color: #ffffff
 }
 main p {
-  font-size: 1em;
-  font-family: Georgia, 'Times New Roman', Times, serif
+  font-size: 1.5em;
 }
 main h1, h2, h3 {
   padding: 2%;
+  font-size: 2em;
   font-family:'Emilys Candy', serif;
+  align-items: center;
   color: #ffffff;
 }
-main h1 {
-  font-size: 2em;
+main ul {
+  list-style: none;
 }
-main h2 {
+main ul li {
   font-size: 1.5em;
+  text-align: right;
+  gap: 0px;
+  margin-bottom: 75px;
+}
+/* CSS pseudo before element*/
+main ul li::before {
+  content: "💀";
+  margin-right: 8px;
+}
+#container {
+  width: 90%;
+  margin:0 auto;
+}
+.grid > :nth-child(1), .grid > :nth-child(2) {
+  background-color: #5481e2;
+}
+.grid > :nth-child(3), .grid > :nth-child(4) {
+  background-color:#e78aea;
+}
+.grid > figure, .grid > article {
+  padding: 20px;
+  box-sizing: border-box;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.gallery figure {
+  border: 2px solid #000000;
+  box-shadow: 5px 5px 10px #000000;
+  padding: 10px;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.gallery figcaption {
+  padding: 10px;
+  text-align: center;
+  font-family: 'Times New Roman';
+  font-size: 2em;
 }
 
 /*Style rules for footer content*/
 footer {
+  width: 100%;
+  box-sizing: border-box;
   text-align: center;
   font-size: 0.85em;
-  background-color: #4525d1;
+  background-color: #000000;
   color: #ffff;
   padding: 1% 0%;
 }
@@ -175,36 +219,146 @@ footer a {
 }
 
 /*Media Query for Tablet Viewport*/
-@media screen and (min-width: 620px), print {
-  .tab-desk{
-    display: block;
+@media screen and (min-width: 620px) {
+  .schedule {
+    grid-template-columns: 2fr 1fr;
   }
-  .mobile {
-    display: none;
+  table {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
   }
-}
-/* Mobile Viewport */
-@media screen and (max-width: 619px) {
-  .image-container {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "first-image"
-      "first-text"
-      "second-text"
-      "second-image";
+  aside {
+    grid-column: auto;
   }
-}
+  .grid {
+    display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 20px;
+        align-items: start;
+      }
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
 
+ /*Tablet Viewport: Show tab-desk class, hide mobile class*/
+      .tab-desk {
+      display:block;
+      }
+      .mobile-tablet {
+      display: none;
+    }
+
+    /*Tablet Viewport: Style rules for nav area*/
+    nav li {
+      border-top: none;
+      display: inline-block;
+      font-size: 1.25em;
+    }
+    nav li a {
+      padding: 0.5em;
+    }
+  }
+/*Style rules for stream schedule*/
+  .schedule {
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+/*Style rules for table*/
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    width: 100%;
+  }
+  caption {
+    font-family: 'Emilys Candy';
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 10px;
+    text-align: center;
+  }
+  th {
+    font-family: 'Emilys Candy';
+    background-color: #000000;
+    font-size: 1.15em;
+  }
 
 /*Media Query for Desktop Viewport*/
-    @media screen and (min-width: 1000px), print {
+    @media screen and (min-width: 1000px) {
       /*Desktop Viewport: Show desktop class, hide mobile-tablet class*/
+    .desktop {
+      display: block;
+    }
+    .mobile-tablet {
+      display: none;
+    }
+    .schedule {
+      grid-template-columns: 2fr 1fr;
+    }
+    nav li {
+      font-size: 1.5em;
+    }
+    nav li a {
+      padding: 0.5em 1.5em;
+    }
+    nav li a:hover {
+      color: #5481e2;
+      background-color:#451762;
+      opacity: 0.5;
     }
     /*Desktop Style rules for main content*/
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    table {
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+    .gallery {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    }
 
     /*Media Query for Large Desktop Viewports*/
     @media screen and (min-width:1921px) {
+    body {
+      background: linear-gradient(to bottom right, #451762 , #000000);
     }
+    .about header .tab-desk {
+      text-align: center
+    }
+    .about header img {
+      display: block;
+      margin: 0 auto;
+    }
+    #wrapper {
+      width: 1920px;
+      margin: 0 auto;
+    }
+    #wrapper aside table {
+      width: auto;
+      margin-left: auto;
+      margin-right: 0;
+    }
+    main {
+      background-color:#451762
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: auto auto;
+    }
+    aside {
+      grid-column: 1 / span 1;
+      font-size: 3em;
+    }
+  }
 
     /*Media Query for Print*/
     @media print {
