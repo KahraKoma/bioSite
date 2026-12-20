@@ -5,7 +5,7 @@ December 10, 2026
 */
 
 /*CSS Reset*/
-body, header, nav, main, footer, img, h1, h2, h3, ul, aside, figure, figcaption, video, audio, section, article {
+body, header, nav, main, footer, img, h1, h2, h3, ul, aside, figure, figcaption, iframe, audio, section, article {
   margin: 0;
   padding: 0;
   border: 0;
@@ -18,9 +18,11 @@ body {
 img {
   max-width: 100%;
 }
-video {
-  height:auto;
-  max-width: 100%;
+iframe {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 16 / 9;
+  height: auto;
 }
 audio {
   display: block;
@@ -354,9 +356,14 @@ footer a {
       display: grid;
       grid-template-columns: auto auto;
     }
-    aside {
-      grid-column: 1 / span 1;
-      font-size: 3em;
+    .schedule article {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .schedule aside {
+      grid-column: 2;
+      grid-row: 1;
+      font-size: 1.8em;
     }
   }
 
