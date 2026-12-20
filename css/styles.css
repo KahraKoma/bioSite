@@ -30,6 +30,13 @@ audio {
   height: 40px;
   margin:15px auto;
 }
+/*CSS pseudo class not mentioned in course book*/
+audio:playing {
+  outline: 3px solid #D4AF37;
+  outline-offset: 2px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
 .mobile {
   display: none;
 }
@@ -164,7 +171,7 @@ main ul li {
   gap: 0px;
   margin-bottom: 75px;
 }
-/* CSS pseudo before element*/
+/* CSS pseudo before element, not mentioned in course book*/
 main ul li::before {
   content: "💀";
   margin-right: 8px;
