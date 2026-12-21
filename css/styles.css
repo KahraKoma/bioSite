@@ -5,7 +5,7 @@ December 10, 2026
 */
 
 /*CSS Reset*/
-body, header, nav, main, footer, img, h1, h2, h3, ul, aside, figure, figcaption, iframe, audio, section, article {
+body, header, nav, main, footer, img, h1, h2, h3, h4, ul, aside, figure, figcaption, iframe, audio, section, article {
   margin: 0;
   padding: 0;
   border: 0;
@@ -20,9 +20,9 @@ img {
 }
 iframe {
   width: 100%;
-  max-width: 800px;
   aspect-ratio: 16 / 9;
   height: auto;
+  border: 0;
 }
 audio {
   display: block;
@@ -155,7 +155,7 @@ main {
 main p {
   font-size: 1.5em;
 }
-main h1, h2, h3 {
+main h1, h2, h3, h4 {
   padding: 2%;
   font-size: 2em;
   font-family:'Emilys Candy', serif;
@@ -194,6 +194,10 @@ main ul li::before {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
+}
+.gallery h2 {
+  grid-column: 1 / -1;
+  text-align: right
 }
 .gallery figure {
   border: 2px solid #000000;
@@ -272,6 +276,11 @@ footer a {
     display:grid;
     grid-template-columns: 1fr;
     gap: 20px;
+    width:100%;
+  }
+  .schedule > h2 {
+    grid-column: 1 / -1;
+    text-align: center;
   }
 /*Style rules for table*/
   table {
